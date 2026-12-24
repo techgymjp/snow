@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雪だるまゴルフ | Snowman Golf</title>
+<meta name="description" content="雪玉を打って、頭を待つ雪だるまに届けよう。ジャンプ台で谷を越える、指1本で遊べる雪のゴルフゲーム。">
+<meta name="theme-color" content="#2f8fd6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="雪だるまゴルフ | Snowman Golf">
+<meta property="og:description" content="雪玉を打って、頭を待つ雪だるまに届けよう！">
+<meta property="og:url" content="https://techgymjp.github.io/snow/">
+<meta property="og:image" content="https://techgymjp.github.io/snow/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud" hidden>
+  <div id="where"><b id="no"></b> <span id="stage"></span></div>
+  <div id="left" role="status"></div>
+  <div id="btns">
+    <button id="bRetry" class="ic"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button>
+    <button id="bMute" class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+    <button id="bHome" class="ic"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button>
+  </div>
+</div>
+<div id="tip" hidden></div>
+<div id="toast" aria-live="polite"></div>
+
+<section id="load"><i id="bar"></i></section>
+<section id="title" hidden>
+  <h1 data-t="title"></h1>
+  <nav>
+    <button class="main" id="bPlay" data-t="play"></button>
+    <button id="bStages" data-t="courses"></button>
+    <button id="bHow" data-t="howto"></button>
+    <label><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><select id="lang" aria-label="Language"></select></label>
+  </nav>
+</section>
+<section id="stages" class="sheet" hidden><div><h2 data-t="courses"></h2><div id="list"></div><button class="back" data-t="back"></button></div></section>
+<section id="how" class="sheet" hidden><div><h2 data-t="howto"></h2><ul id="rules"></ul><button class="back" data-t="back"></button></div></section>
+<section id="card" hidden><div><h2 id="cHead"></h2><p id="cWhy"></p><dl id="cRows"></dl>
+  <button class="main" id="cNext"></button>
+  <div class="two"><button id="cRetry" data-t="retry"></button><button id="cShare" data-t="share"></button></div>
+  <button id="cHome" data-t="back"></button></div></section>
+
+<script src="src/i18n.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
