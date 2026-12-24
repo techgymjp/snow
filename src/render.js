@@ -350,12 +350,12 @@
   function minimap(c, V, w, top) {
     const m = 16, W = Math.min(V.W - m * 2, 520), h = 20, { pts, len } = w.course;
     if (!w.mini) { let lo = 1e9, hi = -1e9; for (const p of pts) { lo = Math.min(lo, p.y); hi = Math.max(hi, p.y); } w.mini = { lo, k: h / Math.max(260, hi - lo) }; }
-    const X = x => m + x / len * W, Y = y => top + (y - w.mini.lo) * w.mini.k;
+    const X = x => m + x / len * W, Y = y => top + Math.max(0, Math.min(h, (y - w.mini.lo) * w.mini.k));   // 必ず上下 h の中に収める
     c.lineJoin = 'round'; c.beginPath(); for (const p of pts) c.lineTo(X(p.x), Y(p.y));
     c.strokeStyle = INK; c.lineWidth = 7; c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke();
     c.fillStyle = '#57c3e6'; for (let i = 0; i < pts.length - 1; i++) if ('av'.includes(pts[i].m)) { c.fillStyle = pts[i].m === 'a' ? '#57c3e6' : RED; c.fillRect(X(pts[i].x), Y(pts[i].y) - 2, X(pts[i + 1].x) - X(pts[i].x), 4); }
     const dot = (x, y, r, col) => { c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(X(x), Y(y) - 4, r, 0, TAU); c.fill(); c.stroke(); };
-    dot(w.goal.x, w.goal.y, 6, RED); dot(Math.max(0, Math.min(len, w.ball.x)), Math.min(w.ball.y, w.mini.lo + h / w.mini.k), 6, '#fff');
+    dot(w.goal.x, w.goal.y, 6, RED); dot(Math.max(0, Math.min(len, w.ball.x)), w.ball.y, 6, '#fff');
   }
   root.Draw = { scene, minimap, snowman, gadget, gadgetBack, snowball, THEME, pine };
 })(window);

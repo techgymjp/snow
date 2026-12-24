@@ -17,7 +17,7 @@
   if (!I18N.L[lang]) lang = I18N.detect(navigator.languages || [navigator.language]);
   const label = i => `${LEVELS[i].stage + 1}-${LEVELS.slice(0, i + 1).filter(l => l.stage === LEVELS[i].stage).length}`;
 
-  let mode = 'load', idx = 0, w, drag = null, key = null, acc = 0, last = 0, now = 0, idle = 0, intro = 0, cues = 0, share = '', before = null, undos = 0, busy = false;
+  let mode = 'load', idx = 0, w, drag = null, key = null, acc = 0, last = 0, now = 0, idle = 0, intro = 0, cues = 0, share = '', before = null, undos = 0, busy = false, cardTop = 0;
   const S = { cam: { x: 0, y: 0, z: 1, ax: 0.4, ay: 0.6 }, parts: [], trail: [], stage: 0, now: 0, T: 0, aim: null };
   const MAXP = touch ? 50 : 140;
 
@@ -25,6 +25,7 @@
     V.W = innerWidth; V.H = innerHeight; V.dpr = Math.min(devicePixelRatio || 1, maxDpr);
     cv.width = Math.round(V.W * V.dpr); cv.height = Math.round(V.H * V.dpr);
     if (mode === 'pause') Draw.scene(c, V, w, S);
+    if (mode === 'card') cardTop = $('card').firstElementChild.getBoundingClientRect().top;
   }
   addEventListener('resize', resize); resize();
 
@@ -43,6 +44,7 @@
   /* ---- 画面の切り替え ---- */
   function show(id) {
     for (const k of ['load', 'title', 'stages', 'how', 'pause', 'undo', 'card']) $(k).hidden = k !== id;
+    document.body.classList.toggle('result', id === 'card');
     Ads.setBanner(['title', 'how', 'pause', 'card'].includes(id));
   }
   // 画面を移る前に全画面広告をはさむ (Web 版ではそのまま進む)
@@ -92,7 +94,7 @@
     $('cNext').onclick = () => { ui(); if (!won) via(() => start(idx)); else if (lastOne) stages(); else via(() => start(idx + 1)); };
     share = won ? `${t.msg.replace('{t}', t.title).replace('{n}', s.total)} (${k})` : `${t.title} ${k} ${t.over}`;
     if (undos) share += ` ${t.redo}: ${undos}`;
-    tip(''); show('card'); $('cNext').focus({ preventScroll: true });
+    tip(''); show('card'); cardTop = $('card').firstElementChild.getBoundingClientRect().top; $('cNext').focus({ preventScroll: true });
   }
   function stages() {
     mode = 'title'; $('hud').hidden = $('tip').hidden = true;
@@ -229,9 +231,13 @@
     w = before; before = null; undos++; mode = 'play'; S.trail = []; S.parts = []; acc = 0; show(''); pips(); camera(1);
   });
   function camera(k, atX) {
-    const C = S.cam; let x, y, z = Math.max(0.55, Math.min(1.25, Math.min(V.W / 540, V.H / 480))), ax = 0.36, ay = 0.62;
+    const wide = V.H < 560 && V.W > V.H;                       // 小さい横画面
+    const C = S.cam; let x, y, z = Math.max(0.55, Math.min(1.25, Math.min(V.W / 540, V.H / 480))), ax = 0.36, ay = wide ? 0.52 : 0.62;
     if (mode === 'title') { x = w.goal.x; y = w.goal.y; z = Math.min(2.1, V.W / 210, V.H / 330); ax = 0.5; ay = V.H < 560 ? 0.66 : NATIVE ? 0.52 : 0.56; }
-    else if (w.state === 'goal') { x = w.goal.x; y = w.goal.y - 20; z *= 1.45; ax = V.H < 560 ? 0.3 : 0.5; ay = V.H < 560 ? 0.6 : mode === 'card' ? (NATIVE ? 0.24 : 0.29) : 0.42; }
+    else if (w.state === 'goal') { x = w.goal.x; y = w.goal.y - 20; z *= 1.45; ax = wide ? 0.19 : 0.5; ay = wide ? (NATIVE && mode === 'card' ? 0.52 : 0.6) : 0.42;
+      // 縦画面では、結果カードのすぐ上に雪だるまが立つようにする
+      if (mode === 'card' && !wide) { z = Math.min(z, (cardTop - 14) / 150); ay = Math.min(ay, (cardTop - 8 - 56 * z) / V.H); }
+    }
     else { x = w.ball.x + Math.max(-60, Math.min(110, w.ball.vx * 0.16)); y = w.ball.y; if (atX != null) { x = atX; y = P.heightAt(w.course, Math.max(0, Math.min(w.course.len, atX))) - 40; } else if (w.state === 'moving') y = Math.min(y, w.ball.y); }
     for (const [n, v] of [['x', x], ['y', y], ['z', z], ['ax', ax], ['ay', ay]]) C[n] += (v - C[n]) * k;
   }
@@ -257,13 +263,13 @@
     if (intro > 0) { intro -= dt; const q = Math.max(0, Math.min(1, (1.5 - intro) / 1.4)), e = q * q * (3 - 2 * q); camera(1 - Math.exp(-dt * 14), w.goal.x + (w.ball.x - w.goal.x) * e); }
     else camera(mode === 'title' ? 1 : 1 - Math.exp(-dt * (mode === 'end' ? 4 : 7)));
     Draw.scene(c, V, w, S);
-    if (mode === 'play') { Draw.minimap(c, V, w, $('left').offsetTop - 22); if (idx === 0 && w.strokes === 0 && !S.aim && intro <= 0) hand(); }
+    if (mode === 'play') { Draw.minimap(c, V, w, $('left').offsetTop - 34); if (idx === 0 && w.strokes === 0 && !S.aim && intro <= 0) hand(); }
   }
   function hand() {                       // 最初の1打だけ指の動きを見せる
     const C = S.cam, q = (now % 2) / 2, k = Math.min(1, q * 1.6), x = V.W * C.ax + (w.ball.x - C.x) * C.z, y = V.H * C.ay + (w.ball.y - C.y) * C.z;
-    const hx = x - k * 66, hy = y + k * 38; c.globalAlpha = q > 0.8 ? (1 - q) * 5 : 1;
+    const s = V.H < 560 ? 0.6 : 1, hx = x - k * 66, hy = y + k * 38 * s; c.globalAlpha = q > 0.8 ? (1 - q) * 5 : 1;
     c.strokeStyle = '#17324a'; c.lineWidth = 3; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(x, y); c.lineTo(hx, hy); c.stroke(); c.setLineDash([]);
-    c.fillStyle = '#ffe0c4'; c.beginPath(); c.roundRect(hx - 8, hy - 6, 16, 42, 8); c.fill(); c.stroke(); c.globalAlpha = 1;
+    c.fillStyle = '#ffe0c4'; c.beginPath(); c.roundRect(hx - 8, hy - 6, 16, 42 * s, 8); c.fill(); c.stroke(); c.globalAlpha = 1;
   }
 
   /* ---- アプリ ---- */
