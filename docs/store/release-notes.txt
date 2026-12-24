@@ -1,0 +1,16 @@
+<ja-JP>
+雪だるまゴルフ、配信開始！
+・雪玉を引っぱって打ち、胴体だけの雪だるまに「頭」を届けるゲーム
+・雪の上を転がると大きくなり、氷の壁を壊せる。小さいままなら、すき間を抜けられる
+・ジャンプ台、バネ、シーソー、風車など、仕掛けがいっぱいの全9コース
+・失敗しても、広告を見て1打前からやり直せる（1ゲーム5回まで）
+・20言語対応
+</ja-JP>
+<en-US>
+Snowman Golf is here!
+• Pull back, let go, and bring the snowman its missing head
+• Roll on snow to grow and smash ice walls, or stay small and slip through gaps
+• 9 courses with ramps, springs, seesaws and windmills
+• Missed? Watch an ad to undo your last stroke (up to 5 times per game)
+• Available in 20 languages
+</en-US>

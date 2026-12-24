@@ -269,7 +269,12 @@
     return { base, ace, coin, jump, total: base + ace + coin + jump };
   }
 
-  const P = { G, N, R0, RMAX, RMIN, BODY, CELL, DT, create, step, shoot, heightAt, segAt, radiusAt, maxSpeed, score };
+  // 1打前に戻せるように、状態をまるごと写す
+  function clone(w) {
+    return { ...w, events: [], obs: w.obs.map(o => ({ ...o })), coins: w.coins.map(o => ({ ...o })), snow: w.snow.slice(), jump: null, ball: { ...w.ball, shape: w.ball.shape.slice() } };
+  }
+
+  const P = { clone, G, N, R0, RMAX, RMIN, BODY, CELL, DT, create, step, shoot, heightAt, segAt, radiusAt, maxSpeed, score };
   root.Phys = P;
   if (typeof module !== 'undefined') module.exports = P;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -17,3 +17,26 @@
 | `tools/check.js` | 自動プレイで全コースがクリア可能か確認 |
 
 コースや物理を変えたら `node tools/check.js` を実行してください。
+
+## Android アプリ
+
+[Capacitor](https://capacitorjs.com/) でゲームのファイルをアプリに同梱しています (オフラインで遊べます)。構成は techgymjp/jet-fighter の `docs/ANDROID_PORTING.md` と同じです。
+
+- パッケージ名: `jp.techgym.snow` / 縦画面固定・全画面
+- 動作確認用 APK (テスト広告): [リリース画面](https://github.com/techgymjp/snow/releases/tag/android-latest) ・ [APK 直接](https://github.com/techgymjp/snow/releases/latest/download/snow.apk)
+
+![リリース画面の QR コード](docs/apk-qr.png)
+
+- 戻るボタン: プレイ中は一時停止、一時停止中は再開、遊び方・ステージ選択ではタイトルへ、タイトルと結果画面ではアプリを終了
+- 広告 (`src/ads.js`)
+  - バナー: タイトル・遊び方・一時停止・結果画面の下
+  - 全画面: プレイ開始、タイトルへ戻る、再開、もう一度、つぎへ のたびに毎回
+  - リワード: 失敗したとき、広告を見ると1打前からやり直せる (1ゲーム5回まで。回数は結果画面とシェア文に出る)
+- **AdMob の本番 ID は未設定**。アプリ ID は `android/app/src/main/res/values/strings.xml` の `admob_app_id`、広告ユニット ID は `src/ads.js` の `production` に入れる
+- ビルドは GitHub Actions (`.github/workflows/android.yml`)。`main` への push で APK を Release に載せ、署名鍵の Secrets があれば Google Play 用の AAB も作る
+- 手元で確認: `npm install` → `npm run android:sync` → `npm run android:open`
+- アイコンなどの作り直し: `node tools/store-images.js` → `python3 tools/android-res.py`
+
+## ライセンス
+
+著作権はテックジム株式会社に帰属します (All rights reserved)。許可のない複製・改変・再配布・公開・販売を禁止します。テックジムの受講生が学習目的で複製・改変することは許可します (商用利用は不可)。詳しくは [LICENSE](LICENSE) を見てください。

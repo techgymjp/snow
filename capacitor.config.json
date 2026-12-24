@@ -1,0 +1,8 @@
+{
+  "appId": "jp.techgym.snow",
+  "appName": "雪だるまゴルフ",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#2f8fd6"
+  }
+}

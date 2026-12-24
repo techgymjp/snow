@@ -1,7 +1,7 @@
 // 全ホールを自動プレイし、クリア可能か・何打で行けるかを調べる。  node tools/check.js
 const P = require('../src/physics.js'), L = require('../src/levels.js');
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const clone = w => ({ ...w, events: [], obs: w.obs.map(o => ({ ...o })), snow: w.snow.slice(), ball: { ...w.ball, shape: w.ball.shape.slice() }, coins: w.coins.map(c => ({ ...c })) });
+const clone = P.clone;
 let bad = 0;
 L.forEach((lv, n) => {
   let pool = [P.create(lv)], out = [], first = 0, timeouts = 0, jumps = 0, big = 0, lost = {}, wins = 0, best = 0;

@@ -54,7 +54,7 @@
     } catch (e) { ctx = null; }
   }
   function unlock() {
-    if (!ctx) return;
+    if (!ctx || held.size) return;
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     if (!bgm) { bgm = source('bgm', 0.35, 1); bgm.loop = true; bgm.start(); }
   }
@@ -64,6 +64,12 @@
   }
   function play(k, vol, rate) { if (ctx && !muted && ctx.state === 'running' && buf[k]) source(k, vol || 1, rate || 1).start(); }
   function mute(m) { muted = m; if (gain) gain.gain.value = m ? 0 : 0.7; }
-  if (root.document) document.addEventListener('visibilitychange', () => { if (ctx && bgm) document.hidden ? ctx.suspend() : ctx.resume(); });
-  root.Sound = { load, unlock, play, mute };
+  // 止める理由 (裏に回った / 広告の表示中) が1つでも残っている間は鳴らさない
+  const held = new Set();
+  function hold(why, on) {
+    on ? held.add(why) : held.delete(why);
+    if (ctx && bgm) (held.size ? ctx.suspend() : ctx.resume()).catch(() => {});
+  }
+  document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
+  root.Sound = { load, unlock, play, mute, suspend: () => hold('ad', true), resume: () => hold('ad', false) };
 })(window);
