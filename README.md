@@ -32,7 +32,7 @@
   - バナー: タイトル・遊び方・一時停止・結果画面の下
   - 全画面: プレイ開始、タイトルへ戻る、再開、もう一度、つぎへ のたびに毎回
   - リワード: 失敗したとき、広告を見ると1打前からやり直せる (1ゲーム5回まで。回数は結果画面とシェア文に出る)
-- AdMob の本番 ID: アプリ ID は `android/app/src/main/res/values/strings.xml` の `admob_app_id`、広告ユニット ID は `src/ads.js` の `production`。ID が空の種類は、本番ビルドでは出ない (今はリワードが未設定)
+- AdMob の本番 ID: アプリ ID は `android/app/src/main/res/values/strings.xml` の `admob_app_id`、広告ユニット ID は `src/ads.js` の `production` (3種類とも設定済み)
 - ビルドは GitHub Actions (`.github/workflows/android.yml`)。`main` への push で APK を Release に載せ、署名鍵の Secrets があれば Google Play 用の AAB も作る
 - 手元で確認: `npm install` → `npm run android:sync` → `npm run android:open`
 - アイコンなどの作り直し: `node tools/store-images.js` → `python3 tools/android-res.py`
