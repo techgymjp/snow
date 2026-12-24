@@ -35,7 +35,8 @@
 - AdMob の本番 ID: アプリ ID は `android/app/src/main/res/values/strings.xml` の `admob_app_id`、広告ユニット ID は `src/ads.js` の `production` (3種類とも設定済み)
 - ビルドは GitHub Actions (`.github/workflows/android.yml`)。`main` への push で APK を Release に載せ、署名鍵の Secrets があれば Google Play 用の AAB も作る
 - 手元で確認: `npm install` → `npm run android:sync` → `npm run android:open`
-- アイコンなどの作り直し: `node tools/store-images.js` → `python3 tools/android-res.py`
+- アイコンの作り直し: `node tools/store-images.js` → `python3 tools/android-res.py`
+- ストアの掲載文と画像: [docs/store/listing.md](docs/store/listing.md)
 
 ## ライセンス
 

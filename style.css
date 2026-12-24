@@ -81,3 +81,4 @@ body.result #hud{display:none}
 #tip{bottom:calc(8px + env(safe-area-inset-bottom));font-size:14px;line-height:1.4;padding:6px 14px}
 }
 @media(prefers-reduced-motion:reduce){#toast.go{animation-timing-function:steps(1)}}
+:lang(ur) #tip,:lang(ur) #how div{line-height:2}
