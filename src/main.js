@@ -96,12 +96,12 @@
   }
   function stages() {
     mode = 'title'; $('hud').hidden = $('tip').hidden = true;
-    $('list').innerHTML = [0, 1, 2, 3].map(s => `<section style="all:unset;display:block"><h3>${t['s' + s]}</h3><div>` + LEVELS.map((l, i) => l.stage !== s ? '' :
+    $('list').innerHTML = Draw.THEME.map((_, s) => `<section style="all:unset;display:block"><h3>${t['s' + s]}</h3><div>` + LEVELS.map((l, i) => l.stage !== s ? '' :
       `<button data-i="${i}" style="background:${Draw.THEME[s].main}">${label(i)}<small>${best[label(i)] ? t.best + ' ' + best[label(i)] : '–'}</small></button>`).join('') + '</div></section>').join('');
     show('stages');
   }
   function how() {
-    const rows = [['a', 'ball'], ['b', 'ice'], ['c', 'bumper'], ['d', 'ramp'], ['e', 'slope'], ['f', 'seesaw'], ['g', 'fire'], ['o', 'water']];
+    const rows = [['a', 'ball'], ['b', 'ice'], ['c', 'bumper'], ['d', 'ramp'], ['e', 'slope'], ['f', 'seesaw'], ['g', 'fire'], ['h', 'warp'], ['i', 'cannon'], ['o', 'water']];
     if (!touch) rows.splice(1, 0, ['pc', 'key']);
     $('rules').innerHTML = rows.map(r => `<li><canvas width="112" height="112"></canvas><span>${t[r[0]]}</span></li>`).join('');
     [...$('rules').querySelectorAll('canvas')].forEach((e, i) => icon(e.getContext('2d'), rows[i][1]));
@@ -118,6 +118,8 @@
     if (k === 'bumper') { ground(); obj({ t: 'bumper', y: -30, r: 24 }, 0.65); }
     if (k === 'seesaw') { ground(); obj({ t: 'seesaw' }, 0.36); }
     if (k === 'fire') { ground(); obj({ t: 'fire' }, 0.55); }
+    if (k === 'warp') { ground(); x.save(); x.translate(26, 26); x.scale(0.75, 0.75); Draw.gadget(x, { clock: 9, ball: { r: 13 } }, { t: 'warp', x: 0, y: 0, tx: 999, ty: 0, r: 27 }, 1); x.restore(); Draw.snowball(x, 26, 26, { shape: one, rot: 0 }, 8); }
+    if (k === 'cannon') { ground(); obj({ t: 'cannon', vx: 1, vy: -0.9, x: -8 }, 0.6); }
     if (k === 'ramp' || k === 'slope') {
       x.fillStyle = k === 'ramp' ? '#ffb43a' : '#fff'; x.beginPath();
       if (k === 'ramp') { x.moveTo(0, 48); x.quadraticCurveTo(26, 46, 36, 26); x.lineTo(36, 56); x.lineTo(0, 56); } else { x.moveTo(0, 14); x.quadraticCurveTo(16, 40, 38, 40); x.lineTo(38, 56); x.lineTo(0, 56); }
@@ -191,6 +193,8 @@
       if (e.t === 'break') { Sound.play('crash', 0.8); burst(e.x, e.y, 14, '#9fe2f5', 260); }
       if (e.t === 'bump') { Sound.play('bump'); burst(e.x, e.y, 8, '#ffd34d', 220); }
       if (e.t === 'spring' || e.t === 'seesaw') { Sound.play('spring'); burst(e.x, e.y, 12, '#fff', 220); }
+      if (e.t === 'cannon') { Sound.play('cannon'); burst(e.x, e.y, 18, '#fff', 320); }
+      if (e.t === 'warp') { Sound.play('warp', 0.6); burst(e.x, e.y, 10, '#7dffcf', 200); S.trail = []; }
       if (e.t === 'leaf') { Sound.play('hit', 0.5); burst(e.x, e.y, 14, '#fff', 150); }
       if (e.t === 'jump') { Sound.play('jump', 0.9); toast(t.jump + ' +100'); }
       if (e.t === 'goal') { mode = 'end'; S.T = 0; cues = 0; }

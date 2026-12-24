@@ -9,12 +9,13 @@ const srv = http.createServer((q, r) => {
   r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 });
 const PHONE = { viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true };   // 1080 × 1920
-// 場面: [名前, コース, 準備, 撮るまでの待ち]
+// 場面: [名前, コース (ステージ, 何番目), 準備, 撮るまでの待ち]
 const SHOTS = [
-  ['2-jump', 4, w => { w.ball.r = 24; w.ball.x = 1070; w.ball.y = Phys.heightAt(w.course, 1070) - 40; Phys.shoot(w, -0.4, 1); w.ball.vx = 520; w.ball.vy = -430; }, 520],
-  ['3-break', 1, w => { w.ball.r = 31; w.ball.x = 820; w.ball.y = Phys.heightAt(w.course, 820) - 32; Phys.shoot(w, 0, 1); w.ball.vx = 760; }, 440],
-  ['4-village', 7, w => { w.ball.r = 17; w.ball.x = 880; w.ball.y = Phys.heightAt(w.course, 880) - 17; }, 1500],
-  ['5-complete', 0, w => { w.ball.r = 27; w.ball.x = w.goal.x - 90; w.ball.y = w.goal.y; Phys.shoot(w, -0.2, 0.6); }, 3000]
+  ['2-jump', [2, 0], w => { w.ball.r = 24; w.ball.x = 1070; w.ball.y = Phys.heightAt(w.course, 1070) - 40; Phys.shoot(w, -0.4, 1); w.ball.vx = 520; w.ball.vy = -430; }, 520],
+  ['3-break', [0, 1], w => { w.ball.r = 31; w.ball.x = 820; w.ball.y = Phys.heightAt(w.course, 820) - 32; Phys.shoot(w, 0, 1); w.ball.vx = 760; }, 440],
+  ['4-village', [3, 0], w => { w.ball.r = 17; w.ball.x = 880; w.ball.y = Phys.heightAt(w.course, 880) - 17; }, 1500],
+  ['5-castle', [5, 0], w => { w.ball.r = 22; w.ball.x = 905; w.ball.y = Phys.heightAt(w.course, 905) - 60; Phys.shoot(w, 0, 0.1); }, 620],
+  ['6-complete', [0, 0], w => { w.ball.r = 27; w.ball.x = w.goal.x - 90; w.ball.y = w.goal.y; Phys.shoot(w, -0.2, 0.6); }, 3000]
 ];
 (async () => {
   await new Promise(r => srv.listen(0, r));
@@ -46,8 +47,8 @@ const SHOTS = [
     const p = await open({ ...PHONE, locale: lang });
     await p.waitForTimeout(400); await p.screenshot({ path: P(`docs/store/${lang}-1-title.png`) });
     for (const [name, i, fn, ms] of SHOTS) {
-      await p.evaluate(i => __game.start(i), i); await p.waitForTimeout(2300);
-      await p.evaluate(`(${fn})(__game.w)`); if (name[0] === '5') await p.evaluate(() => { document.getElementById('tip').hidden = true; }); await p.waitForTimeout(ms); await p.screenshot({ path: P(`docs/store/${lang}-${name}.png`) });
+      await p.evaluate(([s, n]) => __game.start(LEVELS.indexOf(LEVELS.filter(l => l.stage === s)[n])), i); await p.waitForTimeout(2300);
+      await p.evaluate(`(${fn})(__game.w)`); if (name[0] === '6') await p.evaluate(() => { document.getElementById('tip').hidden = true; }); await p.waitForTimeout(ms); await p.screenshot({ path: P(`docs/store/${lang}-${name}.png`) });
     }
   }));
   await b.close(); srv.close();

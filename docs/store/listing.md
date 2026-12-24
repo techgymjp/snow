@@ -36,11 +36,13 @@ Play Console の「ストアの掲載情報」に貼り付けて使います。�
 ・小さい雪玉は、家の下や壁のすき間を通り抜けられる
 ・岩にぶつかると、へこんで形が変わる
 
-■ 4つのステージ、全9コース
+■ 6つのステージ、全24コース
 ・雪の森：木の間を抜けて、基本の打ち方を覚えよう
 ・氷の湖：すべり続ける氷と、はね返すバンパー、風車の追い風
 ・雪山：急な坂とジャンプ台で、谷を越える大ジャンプ
 ・雪だるまの村：家や橋の間を抜けて、広場の雪だるまのもとへ
+・オーロラの氷原：小さい雪玉だけが通れる、光るワープの輪
+・雪の城：大砲で谷の向こうへひとっ飛び
 
 ■ 毎回ちがう雪だるまが完成
 ・届いた雪玉が、そのまま雪だるまの頭になる
@@ -84,11 +86,13 @@ A SNOWBALL THAT GROWS
 - Small balls slip under houses and through gaps
 - Hit a rock and the ball gets dented
 
-4 STAGES, 9 COURSES
+6 STAGES, 24 COURSES
 - Snowy Forest: learn the basics between the trees
 - Frozen Lake: slippery ice, bumpers and windmills
 - Snow Mountain: steep slopes and big jumps over valleys
 - Snowman Village: past houses and bridges to the village square
+- Aurora Icefield: glowing warp rings only small balls can enter
+- Snow Castle: cannons that fire you across the valley
 
 A DIFFERENT SNOWMAN EVERY TIME
 - The ball you deliver becomes the head, in the size and shape it arrives
@@ -110,6 +114,6 @@ ALSO
 | --- | --- | --- |
 | アプリのアイコン | `icon-512.png` | 512 × 512 |
 | フィーチャー グラフィック | `feature-graphic-ja.png` / `feature-graphic-en.png` | 1024 × 500 |
-| スクリーンショット（日本語・英語 各5枚） | `ja-1-title.png` 〜 / `en-1-title.png` 〜 | 1080 × 1920 |
+| スクリーンショット（日本語・英語 各6枚） | `ja-1-title.png` 〜 / `en-1-title.png` 〜 | 1080 × 1920 |
 
 リリースノートは `release-notes.txt` をそのまま貼り付けてください。

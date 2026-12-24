@@ -15,6 +15,8 @@
     spring: [0.45, t => env(t, 0.45) * Math.sin(TAU * (180 * t + 700 * t * t + 0.12 * Math.sin(TAU * 26 * t))) * 0.6],
     bump: [0.25, t => env(t, 0.25) * Math.sin(TAU * (520 * t - 500 * t * t)) * 0.6],
     crash: [0.5, t => env(t, 0.5) * noise() * 0.3 + (bell(t, 2100, 0.2) + bell(t - 0.05, 2700, 0.2) + bell(t - 0.11, 1900, 0.3)) * 0.2],
+    cannon: [0.5, t => { lp += (noise() - lp) * (0.3 - 0.3 * t); return env(t, 0.5) * (lp * 1.6 + Math.sin(TAU * (90 - 60 * t) * t)) * 0.8; }],
+    warp: [0.5, t => env(t, 0.5, 0.05) * Math.sin(TAU * (400 * t + 900 * t * t) + 3 * Math.sin(TAU * 9 * t)) * 0.45],
     splash: [0.7, t => { lp += (noise() - lp) * (0.35 - 0.3 * t); return env(t, 0.7, 0.03) * lp * 1.3; }],
     jump: [0.6, seq([659, 784, 988, 1319], 0.07, 0.35)],
     pop: [0.12, t => env(t, 0.12) * Math.sin(TAU * (300 * t + 1800 * t * t)) * 0.7],

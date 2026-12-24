@@ -3,7 +3,7 @@
   const G = 700, DT = 1 / 240, N = 24;
   const R0 = 13, RMAX = 36, RMIN = 7, VMAX = 720, BODY = 36, CELL = 8;
   const GROW = 0.62;                       // 雪1マスあたりの太りやすさ
-  const BREAK = 8500;                      // 氷ブロックが割れる (衝突速度 × 半径)
+  const BREAK = 8500, WARP = 27;                      // 氷ブロックが割れる (衝突速度 × 半径)
   const MAT = {
     //  roll: 転がり抵抗, e: 跳ね返り, hard: 当たったときのへこみやすさ
     s: { roll: 78, e: 0.22, hard: 0.35 },
@@ -55,6 +55,8 @@
       if (o.t === 'bumper') obs.push({ t: 'bumper', x: o.x, y: gy - o.up, r: o.r, gy, hit: -9 });
       if (o.t === 'seesaw') obs.push({ t: 'seesaw', x: o.x, y: gy, hit: -9 });
       if (o.t === 'spring') obs.push({ t: 'spring', x: o.x, y: gy, vx: o.vx, vy: o.vy, hit: -9 });
+      if (o.t === 'cannon') obs.push({ t: 'cannon', x: o.x, y: gy, vx: o.vx, vy: o.vy, hit: -9 });
+      if (o.t === 'warp') obs.push({ t: 'warp', x: o.x, y: gy - 27, gy, r: WARP, tx: o.to, ty: heightAt(course, o.to) - o.up, hit: -9 });
       if (o.t === 'mill') obs.push({ t: 'mill', x: o.x, y: gy, w: o.w, h: o.h, ax: o.ax, ay: o.ay });
       if (o.t === 'tunnel') obs.push({ t: 'house', x: o.x, y: gy - o.gap - o.h, w: o.w, h: o.h, gap: o.gap, gy });
       if (o.t === 'ice') for (let i = 0; i < o.n; i++) obs.push({ t: 'ice', x: o.x - 17, y: gy - o.gap - 34 * (i + 1), w: 34, h: 34, dead: false, gap: i ? 0 : o.gap, gy });
@@ -206,6 +208,17 @@
         if (w.clock - o.hit > 1.5 && Math.abs(b.x - o.x + 36) < 30 && b.y + b.r > o.y - 16) {
           o.hit = w.clock; b.vx = 470; b.vy = -640; b.y -= 6; w.jump = null;
           w.events.push({ t: 'seesaw', x: b.x, y: b.y });
+        }
+      } else if (o.t === 'cannon') {
+        if (w.clock - o.hit > 1 && Math.abs(b.x - o.x) < 28 && b.y + b.r > o.y - 30) {
+          o.hit = w.clock; b.x = o.x; b.y = o.y - 40 - b.r; b.vx = o.vx; b.vy = o.vy; w.jump = null;
+          w.events.push({ t: 'cannon', x: b.x, y: b.y });
+        }
+      } else if (o.t === 'warp') {            // 輪より小さい雪玉だけが吸いこまれる
+        if (b.r < o.r - 1 && Math.hypot(b.x - o.x, b.y - o.y) < o.r) {
+          const v = Math.max(340, Math.hypot(b.vx, b.vy) * 0.8);
+          w.events.push({ t: 'warp', x: b.x, y: b.y }, { t: 'warp', x: o.tx, y: o.ty });
+          o.hit = w.clock; b.x = o.tx; b.y = o.ty; b.vx = v; b.vy = -v * 0.35; w.jump = null; w.warped = true;
         }
       } else if (o.t === 'spring') {
         if (w.clock - o.hit > 1 && Math.abs(b.x - o.x) < 30 && b.y + b.r > o.y - 20) {
