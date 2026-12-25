@@ -11,6 +11,10 @@ if (app) {
   const after = before.replace(/[ \t]*\/\/ web-only:start[\s\S]*?\/\/ web-only:end\n?/g, '');
   if (after === before || /__game|web-only/.test(after)) { console.error('main.js の web-only を取り除けません'); process.exit(1); }
   fs.writeFileSync(file, after);
+  // Google Play へのリンクも Web 版だけ
+  const page = path.join(out, 'index.html'), html = fs.readFileSync(page, 'utf8').replace(/[ \t]*<!-- web-only:start -->[\s\S]*?<!-- web-only:end -->\n?/g, '');
+  if (/web-only|play\.google\.com/.test(html)) { console.error('index.html の web-only を取り除けません'); process.exit(1); }
+  fs.writeFileSync(page, html);
 }
 // Google Play 用のビルドでだけ本番の広告を使う
 const mode = process.env.ADMOB_MODE === 'production' ? 'production' : 'test';

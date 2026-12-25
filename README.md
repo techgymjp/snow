@@ -2,7 +2,7 @@
 
 雪玉を引っぱって打ち、胴体だけの雪だるまに「頭」を届けるゲーム。6ステージ・24コース、20言語対応。
 
-遊ぶ: https://techgymjp.github.io/snow/
+遊ぶ: https://techgymjp.github.io/snow/ ・Android 版: https://play.google.com/store/apps/details?id=jp.techgym.snow
 
 ライブラリもビルドも不要です。`index.html` を開けば動きます。
 
