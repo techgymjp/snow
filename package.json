@@ -1,6 +1,6 @@
 {
   "name": "snow",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "雪だるまゴルフ 雪玉を打って雪だるまに頭を届けるゲーム (Web / Android)",
   "scripts": {
