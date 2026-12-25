@@ -4,7 +4,7 @@
   // Android アプリ (Capacitor) で動いているか。Web 版では Capacitor がないので何もしない
   const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
   const plugin = n => (NATIVE && Capacitor.Plugins ? Capacitor.Plugins[n] : null);
-  const SITE = 'https://techgym.jp/column/claude-code-game-snow/', UNDO_MAX = 5;
+  const SITE = 'https://techgymjp.github.io/snow/', UNDO_MAX = 5;
   const touch = NATIVE || matchMedia('(pointer: coarse)').matches || !matchMedia('(hover: hover)').matches;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const V = { W: 0, H: 0, dpr: 1, flakes: calm ? 0 : touch ? 10 : 36 };
@@ -94,6 +94,7 @@
     $('cNext').onclick = () => { ui(); if (!won) via(() => start(idx)); else if (lastOne) stages(); else via(() => start(idx + 1)); };
     share = won ? `${t.msg.replace('{t}', t.title).replace('{n}', s.total)} (${k})` : `${t.title} ${k} ${t.over}`;
     if (undos) share += ` ${t.redo}: ${undos}`;
+    share += ' #techgym';
     tip(''); show('card'); cardTop = $('card').firstElementChild.getBoundingClientRect().top; $('cNext').focus({ preventScroll: true });
   }
   function stages() {
