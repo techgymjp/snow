@@ -36,6 +36,7 @@
 - ビルドは GitHub Actions (`.github/workflows/android.yml`)。`main` への push で APK を Release に載せ、署名鍵の Secrets があれば Google Play 用の AAB も作る
 - 手元で確認: `npm install` → `npm run android:sync` → `npm run android:open`
 - アイコンの作り直し: `node tools/store-images.js` → `python3 tools/android-res.py`
+- シェア用画像 (文字なし・全言語共通) の作り直し: `node tools/og-image.js`
 - ストアの掲載文と画像: [docs/store/listing.md](docs/store/listing.md)
 
 ## ライセンス
